@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PADARO AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:#f5f6ff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#11182a;border-bottom:1px solid #29334a}
+.logo{font-size:23px;font-weight:900;color:#ff9d32}
+.logo span{color:#fff}
+header p{color:#aab3c8;font-size:13px}
+main{max-width:850px;margin:auto;padding:20px 15px}
+h2{font-size:22px;margin-top:8px}
+.sub{color:#9ca8bd;font-size:14px;line-height:1.6}
+.panel{background:#121a2c;border:1px solid #293650;border-radius:15px;padding:17px;margin:18px 0}
+label{display:block;font-size:14px;font-weight:bold;margin:16px 0 8px}
+textarea,select,input{width:100%;padding:13px;border-radius:9px;border:1px solid #35415c;background:#0b1220;color:white;font-size:15px}
+textarea{height:125px;resize:vertical}
+select{min-height:45px}
+button{border:0;border-radius:9px;padding:13px 16px;font-weight:bold;font-size:14px;cursor:pointer}
+.primary{width:100%;background:linear-gradient(90deg,#ff8b26,#ffbd42);color:#151515;margin-top:17px}
+.secondary{background:#26334b;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview{background:#080c16;border:1px solid #35415c;border-radius:12px;padding:15px;min-height:180px}
+.screen{border:1px solid #4b5874;border-radius:10px;min-height:135px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:radial-gradient(circle at center,#283653,#101625)}
+.screen strong{font-size:19px}
+.scene{padding:12px;border-radius:9px;background:#1b2740;margin-top:10px;border-left:3px solid #ff9d32}
+.scene small{color:#ffb85c}
+.scene p{font-size:13px;color:#c3cbe0;line-height:1.5}
+#result{display:none}
+footer{text-align:center;padding:25px;color:#76839c;font-size:12px}
+.upload{border:1px dashed #53617e;padding:18px;text-align:center;border-radius:10px;color:#b6c2d9}
+#photo{max-width:100%;max-height:180px;display:none;margin:12px auto;border-radius:10px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}header{padding:18px 14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">PADARO <span>AI STUDIO</span></div>
+ <p>Ton espace de création vidéo intelligent</p>
+</header>
+<main>
+ <h2>Bienvenue dans ton studio 👋</h2>
+ <p class="sub">Imagine, prépare et organise tes prochaines vidéos avec ton assistant créatif.</p>
+
+ <section class="panel">
+  <h2>🎬 Créer une vidéo</h2>
+  <label for="prompt">Décris la vidéo que tu souhaites créer</label>
+  <textarea id="prompt" placeholder="Exemple : une publicité professionnelle pour un produit africain, avec une vendeuse souriante, un décor moderne et une musique dynamique..."></textarea>
+
+  <div class="grid">
+   <div>
+    <label for="format">Format vidéo</label>
+    <select id="format">
+     <option value="9:16">TikTok / Reels (9:16)</option>
+     <option value="16:9">YouTube (16:9)</option>
+     <option value="1:1">Instagram carré (1:1)</option>
+    </select>
+   </div>
+   <div>
+    <label for="style">Style vidéo</label>
+    <select id="style">
+     <option>Publicité professionnelle</option>
+     <option>Cinématique réaliste</option>
+     <option>Motion design</option>
+     <option>Animation 3D</option>
+     <option>Présentation de produit</option>
+    </select>
+   </div>
+  </div>
+
+  <label>Importer une image de référence</label>
+  <div class="upload">
+   <input type="file" id="image" accept="image/*">
+   <img id="photo" alt="Aperçu de l'image">
+  </div>
+
+  <button class="primary" onclick="createStory()">✨ Préparer mon storyboard</button>
+ </section>
+
+ <section class="panel" id="result">
+  <h2>🎥 Ton storyboard</h2>
+  <p class="sub">Voici une première proposition de découpage de ta vidéo.</p>
+  <div class="preview">
+   <div class="screen"><div><strong id="previewTitle">PADARO AI STUDIO</strong><p id="previewFormat">Format 9:16</p></div></div>
+  </div>
+  <div id="scenes"></div>
+  <button class="secondary" style="width:100%;margin-top:15px" onclick="downloadStory()">Télécharger mon scénario</button>
+ </section>
+
+ <section class="panel">
+  <h2>🚀 Prochaines fonctionnalités</h2>
+  <p class="sub">Génération vidéo IA · Voix off · Avatars parlants · Musique · Sous-titres · Export MP4.</p>
+  <p class="sub">Ces fonctionnalités seront ajoutées progressivement.</p>
+ </section>
+</main>
+<footer>PADARO AI STUDIO © 2026 · Version 1.0</footer>
+
+<script>
+let story = "";
+function createStory(){
+ const prompt=document.getElementById("prompt").value.trim();
+ if(!prompt){alert("Décris d'abord la vidéo que tu souhaites créer.");return}
+ const format=document.getElementById("format").value;
+ const style=document.getElementById("style").value;
+ document.getElementById("previewTitle").textContent=prompt.slice(0,65);
+ document.getElementById("previewFormat").textContent="Format "+format+" · "+style;
+ const parts=[
+ ["SCÈNE 1 · INTRODUCTION","Présenter le sujet et attirer l'attention du public."],
+ ["SCÈNE 2 · DÉVELOPPEMENT","Montrer le produit, le message principal et les éléments importants."],
+ ["SCÈNE 3 · CONCLUSION","Terminer avec un appel à l'action clair et mémorable."]
+ ];
+ let html="";
+ story="PADARO AI STUDIO\n\nSujet : "+prompt+"\nFormat : "+format+"\nStyle : "+style+"\n\n";
+ parts.forEach(p=>{
+  html+='<div class="scene"><small>'+p[0]+'</small><p>'+p[1]+'</p></div>';
+  story+=p[0]+"\n"+p[1]+"\n\n";
+ });
+ document.getElementById("scenes").innerHTML=html;
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("image").addEventListener("change",function(e){
+ const file=e.target.files[0];
+ if(file){
+  const img=document.getElementById("photo");
+  img.src=URL.createObjectURL(file);
+  img.style.display="block";
+ }
+});
+function downloadStory(){
+ if(!story)return;
+ const blob=new Blob([story],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="padaro-storyboard.txt";a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
