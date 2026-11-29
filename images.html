@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PADARO AI STUDIO - Images IA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#f5f6ff;font-family:Arial,sans-serif;padding:18px}
+header{max-width:750px;margin:auto}
+h1{color:#ff9d32}
+.panel{max-width:750px;margin:20px auto;background:#131d31;border:1px solid #34415e;border-radius:16px;padding:20px}
+label{display:block;margin:17px 0 8px;font-weight:bold}
+textarea,select{width:100%;padding:14px;background:#0b1425;color:white;border:1px solid #405071;border-radius:10px;font-size:16px}
+textarea{min-height:120px}
+button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:10px;background:linear-gradient(90deg,#ff8d28,#ffc044);font-weight:bold;font-size:16px}
+button:disabled{opacity:.5}
+#preview{display:none;width:100%;margin-top:20px;border-radius:12px}
+#download{display:none;text-align:center;color:#ffc044;margin-top:20px}
+#status{margin-top:16px;line-height:1.5;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<h1>PADARO AI STUDIO V4</h1>
+<p>Générateur professionnel d'images par intelligence artificielle</p>
+</header>
+
+<main class="panel">
+<h2>Génération d'images IA</h2>
+
+<label for="prompt">Décris l'image souhaitée</label>
+<textarea id="prompt" placeholder="Exemple : Une jeune femme africaine présentant une bouteille de jus d'ananas dans un studio professionnel, photographie réaliste..."></textarea>
+
+<label for="style">Style artistique</label>
+<select id="style">
+<option value="photorealistic">Photographie réaliste</option>
+<option value="cinematic">Cinéma professionnel</option>
+<option value="3D render">Rendu 3D</option>
+<option value="anime">Anime</option>
+<option value="digital art">Art numérique</option>
+<option value="watercolor">Aquarelle</option>
+<option value="illustration">Illustration</option>
+</select>
+
+<label for="format">Format de l'image</label>
+<select id="format">
+<option value="square">Carré 1:1</option>
+<option value="portrait">Portrait 3:4</option>
+<option value="landscape">Paysage 4:3</option>
+</select>
+
+<button id="generate">GÉNÉRER MON IMAGE IA</button>
+
+<p id="status">Prêt à générer.</p>
+
+<img id="preview" alt="Image générée">
+
+<a id="download" download="padaro-image.png">
+Télécharger mon image PNG
+</a>
+</main>
+
+<script>
+const API = "https://padaro-ai-api.padaroferdinand72.workers.dev";
+
+const prompt = document.getElementById("prompt");
+const style = document.getElementById("style");
+const format = document.getElementById("format");
+const button = document.getElementById("generate");
+const status = document.getElementById("status");
+const preview = document.getElementById("preview");
+const download = document.getElementById("download");
+
+let imageUrl = null;
+
+button.addEventListener("click", async () => {
+  const description = prompt.value.trim();
+
+  if (description.length < 3) {
+    status.textContent = "Écris une description avant de continuer.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "GÉNÉRATION EN COURS...";
+  status.textContent = "Connexion au moteur Hugging Face...";
+
+  preview.style.display = "none";
+  download.style.display = "none";
+
+  try {
+    const response = await fetch(API + "/api/images", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt: description,
+        style: style.value,
+        format: format.value
+      })
+    });
+
+    if (!response.ok) {
+      let message = "Erreur de génération.";
+
+      try {
+        const error = await response.json();
+        message = error.error || message;
+        if (error.details) message += " " + error.details;
+      } catch {}
+
+      throw new Error(message);
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.type.startsWith("image/")) {
+      throw new Error("Le serveur n'a pas retourné une image.");
+    }
+
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+
+    imageUrl = URL.createObjectURL(blob);
+    preview.src = imageUrl;
+    preview.style.display = "block";
+
+    download.href = imageUrl;
+    download.style.display = "block";
+
+    status.textContent = "Image générée avec succès !";
+
+  } catch (error) {
+    status.textContent = "Erreur : " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "GÉNÉRER MON IMAGE IA";
+  }
+});
+</script>
+</body>
+</html>
