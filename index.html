@@ -3,142 +3,267 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PADARO AI STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PADARO AI STUDIO V2</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#f5f6ff;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:#11182a;border-bottom:1px solid #29334a}
+body{margin:0;background:#080d19;color:#f5f6ff;font-family:Arial,sans-serif}
+header{padding:22px 17px;background:#111a2d;border-bottom:1px solid #34415e}
 .logo{font-size:23px;font-weight:900;color:#ff9d32}
-.logo span{color:#fff}
-header p{color:#aab3c8;font-size:13px}
-main{max-width:850px;margin:auto;padding:20px 15px}
-h2{font-size:22px;margin-top:8px}
-.sub{color:#9ca8bd;font-size:14px;line-height:1.6}
-.panel{background:#121a2c;border:1px solid #293650;border-radius:15px;padding:17px;margin:18px 0}
-label{display:block;font-size:14px;font-weight:bold;margin:16px 0 8px}
-textarea,select,input{width:100%;padding:13px;border-radius:9px;border:1px solid #35415c;background:#0b1220;color:white;font-size:15px}
-textarea{height:125px;resize:vertical}
-select{min-height:45px}
-button{border:0;border-radius:9px;padding:13px 16px;font-weight:bold;font-size:14px;cursor:pointer}
-.primary{width:100%;background:linear-gradient(90deg,#ff8b26,#ffbd42);color:#151515;margin-top:17px}
-.secondary{background:#26334b;color:white}
+.logo span{color:white}
+header p,.muted{color:#9eabc2;font-size:14px;line-height:1.6}
+main{max-width:850px;margin:auto;padding:18px 14px}
+h2{font-size:21px}
+.panel{background:#131d31;border:1px solid #34415e;border-radius:16px;padding:17px;margin:17px 0}
+label{display:block;font-weight:bold;font-size:14px;margin:15px 0 8px}
+textarea,select,input{width:100%;padding:13px;border-radius:9px;border:1px solid #405071;background:#0b1425;color:white;font-size:15px}
+textarea{height:115px;resize:vertical}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.preview{background:#080c16;border:1px solid #35415c;border-radius:12px;padding:15px;min-height:180px}
-.screen{border:1px solid #4b5874;border-radius:10px;min-height:135px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:radial-gradient(circle at center,#283653,#101625)}
-.screen strong{font-size:19px}
-.scene{padding:12px;border-radius:9px;background:#1b2740;margin-top:10px;border-left:3px solid #ff9d32}
-.scene small{color:#ffb85c}
-.scene p{font-size:13px;color:#c3cbe0;line-height:1.5}
+button{border:0;border-radius:10px;padding:14px;font-weight:bold;font-size:15px}
+.primary{width:100%;margin-top:18px;background:linear-gradient(90deg,#ff8d28,#ffc044);color:#171717}
+.secondary{background:#293752;color:white}
+.scene{background:#1c2941;border-left:4px solid #ff9d32;border-radius:10px;padding:15px;margin:13px 0}
+.scene h3{color:#ffb04b;font-size:16px}
+.scene p{font-size:14px;line-height:1.6;color:#d3dced}
+.scene strong{color:white}
+.tag{font-size:12px;color:#ffbf66}
 #result{display:none}
-footer{text-align:center;padding:25px;color:#76839c;font-size:12px}
-.upload{border:1px dashed #53617e;padding:18px;text-align:center;border-radius:10px;color:#b6c2d9}
-#photo{max-width:100%;max-height:180px;display:none;margin:12px auto;border-radius:10px}
-@media(max-width:420px){.grid{grid-template-columns:1fr}header{padding:18px 14px}}
+#photo{display:none;max-width:100%;max-height:180px;margin:12px auto;border-radius:10px}
+.upload{padding:12px;border:1px dashed #60708e;border-radius:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#8190aa;font-size:12px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">PADARO <span>AI STUDIO</span></div>
- <p>Ton espace de création vidéo intelligent</p>
+ <p>Ton studio personnel de création vidéo intelligente</p>
 </header>
+
 <main>
- <h2>Bienvenue dans ton studio 👋</h2>
- <p class="sub">Imagine, prépare et organise tes prochaines vidéos avec ton assistant créatif.</p>
+ <h2>Bienvenue dans ton studio 🎬</h2>
+ <p class="muted">Transforme ton idée en un scénario vidéo structuré et professionnel.</p>
 
  <section class="panel">
-  <h2>🎬 Créer une vidéo</h2>
-  <label for="prompt">Décris la vidéo que tu souhaites créer</label>
-  <textarea id="prompt" placeholder="Exemple : une publicité professionnelle pour un produit africain, avec une vendeuse souriante, un décor moderne et une musique dynamique..."></textarea>
+  <h2>✨ Nouveau projet vidéo</h2>
+
+  <label for="prompt">1. Décris ton idée</label>
+  <textarea id="prompt" placeholder="Exemple : Une publicité de 30 secondes pour vendre du jus d'ananas naturel au Togo. Une vendeuse africaine présente le produit dans un décor professionnel."></textarea>
 
   <div class="grid">
    <div>
-    <label for="format">Format vidéo</label>
-    <select id="format">
-     <option value="9:16">TikTok / Reels (9:16)</option>
-     <option value="16:9">YouTube (16:9)</option>
-     <option value="1:1">Instagram carré (1:1)</option>
+    <label for="duration">2. Durée</label>
+    <select id="duration">
+     <option value="15">15 secondes</option>
+     <option value="30" selected>30 secondes</option>
+     <option value="45">45 secondes</option>
+     <option value="60">60 secondes</option>
+     <option value="90">90 secondes</option>
+     <option value="120">120 secondes</option>
+     <option value="240">240 secondes</option>
+     <option value="480">480 secondes</option>
     </select>
    </div>
    <div>
-    <label for="style">Style vidéo</label>
+    <label for="format">3. Format</label>
+    <select id="format">
+     <option>Vertical 9:16</option>
+     <option>Horizontal 16:9</option>
+     <option>Carré 1:1</option>
+    </select>
+   </div>
+   <div>
+    <label for="style">4. Style visuel</label>
     <select id="style">
-     <option>Publicité professionnelle</option>
-     <option>Cinématique réaliste</option>
+     <option>Publicité cinématique réaliste</option>
      <option>Motion design</option>
      <option>Animation 3D</option>
-     <option>Présentation de produit</option>
+     <option>Documentaire</option>
+     <option>Présentation commerciale</option>
+    </select>
+   </div>
+   <div>
+    <label for="voice">5. Voix</label>
+    <select id="voice">
+     <option>Français professionnel</option>
+     <option>Anglais professionnel</option>
+     <option>Allemand peofessionnel</option>
+     <option>Français africain chaleureux</option>
+     <option>Voix féminine dynamique</option>
+     <option>Voix masculine convaincante</option>
     </select>
    </div>
   </div>
 
-  <label>Importer une image de référence</label>
+  <label for="image">6. Image de référence (facultatif)</label>
   <div class="upload">
    <input type="file" id="image" accept="image/*">
-   <img id="photo" alt="Aperçu de l'image">
+   <img id="photo" alt="Image de référence">
   </div>
 
-  <button class="primary" onclick="createStory()">✨ Préparer mon storyboard</button>
+  <button class="primary" onclick="generate()">🚀 Générer mon scénario</button>
  </section>
 
  <section class="panel" id="result">
-  <h2>🎥 Ton storyboard</h2>
-  <p class="sub">Voici une première proposition de découpage de ta vidéo.</p>
-  <div class="preview">
-   <div class="screen"><div><strong id="previewTitle">PADARO AI STUDIO</strong><p id="previewFormat">Format 9:16</p></div></div>
-  </div>
+  <h2>🎥 Ton scénario professionnel</h2>
+  <p class="muted" id="summary"></p>
   <div id="scenes"></div>
-  <button class="secondary" style="width:100%;margin-top:15px" onclick="downloadStory()">Télécharger mon scénario</button>
+  <div class="actions">
+   <button class="secondary" onclick="download('txt')">Télécharger TXT</button>
+   <button class="secondary" onclick="download('html')">Télécharger HTML</button>
+  </div>
+  <button class="primary" onclick="copyStory()">📋 Copier tout le scénario</button>
  </section>
 
  <section class="panel">
-  <h2>🚀 Prochaines fonctionnalités</h2>
-  <p class="sub">Génération vidéo IA · Voix off · Avatars parlants · Musique · Sous-titres · Export MP4.</p>
-  <p class="sub">Ces fonctionnalités seront ajoutées progressivement.</p>
+  <h2>🧰 Espace de création</h2>
+  <p class="muted">Fonctions prévues pour les prochaines versions :</p>
+  <p>🎞️ Génération vidéo IA</p>
+  <p>🎙️ Création de voix off</p>
+  <p>🖼️ Génération d'images</p>
+  <p>🎵 Musique et effets sonores</p>
+  <p>✂️ Montage et sous-titres</p>
+  <p>📥 Exportation MP4</p>
  </section>
 </main>
-<footer>PADARO AI STUDIO © 2026 · Version 1.0</footer>
+<footer>PADARO AI STUDIO · Version 2.0 · 2026</footer>
 
 <script>
-let story = "";
-function createStory(){
+let finalStory="";
+
+function generate(){
  const prompt=document.getElementById("prompt").value.trim();
- if(!prompt){alert("Décris d'abord la vidéo que tu souhaites créer.");return}
+ if(!prompt){
+  alert("Décris d'abord ton projet vidéo.");
+  return;
+ }
+
+ const duration=Number(document.getElementById("duration").value);
  const format=document.getElementById("format").value;
  const style=document.getElementById("style").value;
- document.getElementById("previewTitle").textContent=prompt.slice(0,65);
- document.getElementById("previewFormat").textContent="Format "+format+" · "+style;
- const parts=[
- ["SCÈNE 1 · INTRODUCTION","Présenter le sujet et attirer l'attention du public."],
- ["SCÈNE 2 · DÉVELOPPEMENT","Montrer le produit, le message principal et les éléments importants."],
- ["SCÈNE 3 · CONCLUSION","Terminer avec un appel à l'action clair et mémorable."]
+ const voice=document.getElementById("voice").value;
+ const count=Math.ceil(duration/10);
+ const isProduct=/jus|produit|vente|publicité|commerce|restaurant|nourriture|boisson|marque|boutique/i.test(prompt);
+
+ const stages=[
+  {
+   title:"ACCROCHE ET INTRODUCTION",
+   visual:"Plan d'ouverture cinématique. Présenter le sujet avec une composition visuelle forte et attirante.",
+   camera:"Travelling avant lent avec profondeur de champ.",
+   voice:"Découvrez une nouvelle expérience qui va vous séduire !"
+  },
+  {
+   title:"PRÉSENTATION DU SUJET",
+   visual:isProduct?
+   "Présenter le produit clairement. Montrer sa texture, ses détails, sa qualité et ses caractéristiques.":
+   "Présenter le sujet principal dans son environnement avec des images immersives.",
+   camera:"Plan moyen suivi d'un gros plan détaillé.",
+   voice:"Voici ce que nous vous proposons : une expérience unique."
+  },
+  {
+   title:"DÉMONSTRATION ET ARGUMENTS",
+   visual:isProduct?
+   "Montrer le produit en situation réelle. Mettre en évidence ses avantages et son utilisation.":
+   "Montrer les éléments essentiels du sujet et expliquer leur intérêt.",
+   camera:"Plans rapprochés et mouvements de caméra fluides.",
+   voice:"La qualité, le savoir-faire et l'attention aux détails font toute la différence."
+  },
+  {
+   title:"ÉMOTION ET CONFIANCE",
+   visual:"Créer une scène chaleureuse avec une personne souriante, une ambiance positive et un éclairage professionnel.",
+   camera:"Plan rapproché avec mouvement latéral doux.",
+   voice:"Faites le choix de la qualité et profitez pleinement de cette expérience."
+  },
+  {
+   title:"APPEL À L'ACTION",
+   visual:"Terminer avec une belle image du sujet, un cadrage propre et un espace pour afficher les coordonnées ou le message commercial.",
+   camera:"Zoom avant léger puis arrêt sur image final.",
+   voice:"N'attendez plus ! Contactez-nous dès maintenant."
+  }
  ];
- let html="";
- story="PADARO AI STUDIO\n\nSujet : "+prompt+"\nFormat : "+format+"\nStyle : "+style+"\n\n";
- parts.forEach(p=>{
-  html+='<div class="scene"><small>'+p[0]+'</small><p>'+p[1]+'</p></div>';
-  story+=p[0]+"\n"+p[1]+"\n\n";
- });
- document.getElementById("scenes").innerHTML=html;
+
+ const titles=[
+  "Introduction","Présentation","Démonstration",
+  "Confiance et émotion","Conclusion"
+ ];
+
+ const scenes=document.getElementById("scenes");
+ scenes.innerHTML="";
+ finalStory="PADARO AI STUDIO - SCÉNARIO VIDÉO\n\n";
+ finalStory+="IDÉE : "+prompt+"\nDURÉE : "+duration+" secondes\nFORMAT : "+format+"\nSTYLE : "+style+"\nVOIX : "+voice+"\n\n";
+
+ for(let i=0;i<count;i++){
+  const start=i*10;
+  const end=Math.min(start+10,duration);
+  const stage=Math.min(Math.floor(i*stages.length/count),stages.length-1);
+  const data=stages[stage];
+  const scene=document.createElement("div");
+  scene.className="scene";
+
+  const visual="Direction visuelle : "+data.visual;
+  const camera="Caméra : "+data.camera;
+  const narration="Voix off : "+data.voice;
+  const instruction="Prompt vidéo : "+prompt+". "+style+". "+data.visual+" "+data.camera+" Format "+format+". Respecter la continuité visuelle.";
+
+  scene.innerHTML=
+   '<span class="tag">SCÈNE '+(i+1)+' · '+start+' à '+end+' secondes</span>'+
+   '<h3>'+titles[stage]+'</h3>'+
+   '<p><strong>Visuel :</strong> '+data.visual+'</p>'+
+   '<p><strong>Mouvement caméra :</strong> '+data.camera+'</p>'+
+   '<p><strong>Voix off :</strong> '+data.voice+'</p>'+
+   '<p><strong>Prompt pour le générateur vidéo :</strong> '+instruction+'</p>';
+
+  scenes.appendChild(scene);
+
+  finalStory+="SCÈNE "+(i+1)+" ("+start+"-"+end+" secondes)\n";
+  finalStory+=titles[stage]+"\n"+visual+"\n"+camera+"\n"+narration+"\nPrompt vidéo : "+instruction+"\n\n";
+ }
+
+ document.getElementById("summary").textContent=
+ duration+" secondes · "+count+" scènes · "+format+" · "+style+" · "+voice;
+
  document.getElementById("result").style.display="block";
  document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
+
+function copyStory(){
+ if(!finalStory)return;
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(finalStory)
+   .then(()=>alert("Scénario copié !"))
+   .catch(()=>alert("Utilise le bouton de téléchargement."));
+ }else{
+  alert("Utilise le bouton de téléchargement.");
+ }
+}
+
+function download(type){
+ if(!finalStory)return;
+ let blob,filename;
+ if(type==="html"){
+  blob=new Blob(["<html><meta charset='UTF-8'><body><pre>"+finalStory.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre></body></html>"],{type:"text/html"});
+  filename="padaro-scenario.html";
+ }else{
+  blob=new Blob([finalStory],{type:"text/plain;charset=utf-8"});
+  filename="padaro-scenario.txt";
+ }
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
 document.getElementById("image").addEventListener("change",function(e){
  const file=e.target.files[0];
  if(file){
-  const img=document.getElementById("photo");
-  img.src=URL.createObjectURL(file);
-  img.style.display="block";
+  const photo=document.getElementById("photo");
+  photo.src=URL.createObjectURL(file);
+  photo.style.display="block";
  }
 });
-function downloadStory(){
- if(!story)return;
- const blob=new Blob([story],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="padaro-storyboard.txt";a.click();
- URL.revokeObjectURL(url);
-}
 </script>
 </body>
 </html>
