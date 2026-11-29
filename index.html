@@ -4,265 +4,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PADARO AI STUDIO V2</title>
+<meta name="theme-color" content="#080d19">
+<title>PADARO AI STUDIO V3</title>
 <style>
+:root{--bg:#080d19;--panel:#131d31;--panel2:#1c2941;--line:#34415e;--orange:#ff9d32;--yellow:#ffc044;--muted:#9eabc2;--white:#f5f6ff}
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#f5f6ff;font-family:Arial,sans-serif}
-header{padding:22px 17px;background:#111a2d;border-bottom:1px solid #34415e}
-.logo{font-size:23px;font-weight:900;color:#ff9d32}
-.logo span{color:white}
-header p,.muted{color:#9eabc2;font-size:14px;line-height:1.6}
-main{max-width:850px;margin:auto;padding:18px 14px}
-h2{font-size:21px}
-.panel{background:#131d31;border:1px solid #34415e;border-radius:16px;padding:17px;margin:17px 0}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:22px 17px;background:#111a2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;color:var(--orange)}.logo span{color:white}
+header p,.muted{color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0 0}
+main{max-width:900px;margin:auto;padding:16px 14px 35px}
+h1{font-size:24px;margin:18px 0 8px}h2{font-size:20px;margin:0 0 12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin:17px 0}
 label{display:block;font-weight:bold;font-size:14px;margin:15px 0 8px}
-textarea,select,input{width:100%;padding:13px;border-radius:9px;border:1px solid #405071;background:#0b1425;color:white;font-size:15px}
-textarea{height:115px;resize:vertical}
+textarea,select,input[type=text],input[type=number]{width:100%;padding:13px;border-radius:10px;border:1px solid #405071;background:#0b1425;color:white;font-size:15px}
+textarea{min-height:105px;resize:vertical;line-height:1.5}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:10px;padding:14px;font-weight:bold;font-size:15px}
-.primary{width:100%;margin-top:18px;background:linear-gradient(90deg,#ff8d28,#ffc044);color:#171717}
-.secondary{background:#293752;color:white}
-.scene{background:#1c2941;border-left:4px solid #ff9d32;border-radius:10px;padding:15px;margin:13px 0}
-.scene h3{color:#ffb04b;font-size:16px}
-.scene p{font-size:14px;line-height:1.6;color:#d3dced}
-.scene strong{color:white}
-.tag{font-size:12px;color:#ffbf66}
-#result{display:none}
-#photo{display:none;max-width:100%;max-height:180px;margin:12px auto;border-radius:10px}
-.upload{padding:12px;border:1px dashed #60708e;border-radius:10px}
+button{border:0;border-radius:10px;padding:13px;font-weight:bold;font-size:15px;cursor:pointer}
+.primary{width:100%;margin-top:17px;background:linear-gradient(90deg,#ff8d28,#ffc044);color:#171717}
+.secondary{background:#293752;color:white;border:1px solid #405071}
+.danger{background:#492b38;color:#ffdce5}
+.scene{background:var(--panel2);border-left:4px solid var(--orange);border-radius:11px;padding:15px;margin:13px 0}
+.scene h3{color:#ffb04b;font-size:16px;margin:8px 0}
+.scene p{font-size:14px;line-height:1.6;color:#d3dced;margin:8px 0;overflow-wrap:anywhere}
+.scene strong{color:white}.tag{font-size:12px;color:#ffbf66}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.upload{padding:12px;border:1px dashed #60708e;border-radius:10px}
+#photo{display:none;max-width:100%;max-height:180px;margin:12px auto;border-radius:10px}
+#result,#savedPanel{display:none}
+.savedItem{padding:12px;background:#1c2941;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.savedItem strong{display:block;margin-bottom:6px}.savedItem small{color:var(--muted)}
+.savedActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.savedActions button{font-size:12px;padding:9px}
+.notice{padding:12px;border-radius:10px;background:#182944;color:#b9c9e5;font-size:13px;line-height:1.5}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#263956;color:#ffd08c;font-size:12px;margin-bottom:8px}
 footer{text-align:center;padding:25px;color:#8190aa;font-size:12px}
-@media(max-width:430px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.grid,.actions{grid-template-columns:1fr}header{position:static}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">PADARO <span>AI STUDIO</span></div>
- <p>Ton studio personnel de création vidéo intelligente</p>
+ <p>Ton studio personnel de création vidéo intelligente · Version 3.0</p>
 </header>
-
 <main>
- <h2>Bienvenue dans ton studio 🎬</h2>
- <p class="muted">Transforme ton idée en un scénario vidéo structuré et professionnel.</p>
+ <h1>Bienvenue dans ton studio 🎬</h1>
+ <p class="muted">Transforme ton idée en un storyboard détaillé, prêt à être utilisé dans un outil de création vidéo.</p>
 
  <section class="panel">
+  <span class="badge">VERSION 3 · STORYBOARD AVANCÉ</span>
   <h2>✨ Nouveau projet vidéo</h2>
-
-  <label for="prompt">1. Décris ton idée</label>
-  <textarea id="prompt" placeholder="Exemple : Une publicité de 30 secondes pour vendre du jus d'ananas naturel au Togo. Une vendeuse africaine présente le produit dans un décor professionnel."></textarea>
+  <label for="prompt">1. Décris précisément la vidéo que tu souhaites créer *</label>
+  <textarea id="prompt" placeholder="Exemple : Une publicité de 30 secondes pour vendre du jus d'ananas naturel fabriqué au Togo. Une vendeuse africaine souriante présente une bouteille dans un décor moderne et professionnel. Montrer le produit, ses qualités et inviter les clients à commander."></textarea>
 
   <div class="grid">
-   <div>
-    <label for="duration">2. Durée</label>
+   <div><label for="duration">2. Durée</label>
     <select id="duration">
-     <option value="15">15 secondes</option>
-     <option value="30" selected>30 secondes</option>
-     <option value="45">45 secondes</option>
-     <option value="60">60 secondes</option>
-     <option value="90">90 secondes</option>
-     <option value="120">120 secondes</option>
-     <option value="240">240 secondes</option>
-     <option value="480">480 secondes</option>
+     <option value="15">15 secondes</option><option value="30" selected>30 secondes</option><option value="45">45 secondes</option><option value="60">60 secondes</option><option value="90">90 secondes</option><option value="120">120 secondes</option><option value="240">240 secondes</option><option value="480">480 secondes</option>
     </select>
    </div>
-   <div>
-    <label for="format">3. Format</label>
-    <select id="format">
-     <option>Vertical 9:16</option>
-     <option>Horizontal 16:9</option>
-     <option>Carré 1:1</option>
-    </select>
+   <div><label for="format">3. Format vidéo</label>
+    <select id="format"><option>Vertical 9:16</option><option>Horizontal 16:9</option><option>Carré 1:1</option></select>
    </div>
-   <div>
-    <label for="style">4. Style visuel</label>
-    <select id="style">
-     <option>Publicité cinématique réaliste</option>
-     <option>Motion design</option>
-     <option>Animation 3D</option>
-     <option>Documentaire</option>
-     <option>Présentation commerciale</option>
-    </select>
+   <div><label for="style">4. Style visuel</label>
+    <select id="style"><option>Publicité cinématique réaliste</option><option>Motion design</option><option>Animation 3D</option><option>Documentaire réaliste</option><option>Présentation commerciale</option><option>Style cinéma</option><option>Animation 2D</option></select>
    </div>
-   <div>
-    <label for="voice">5. Voix</label>
-    <select id="voice">
-     <option>Français professionnel</option>
-     <option>Anglais professionnel</option>
-     <option>Allemand peofessionnel</option>
-     <option>Français africain chaleureux</option>
-     <option>Voix féminine dynamique</option>
-     <option>Voix masculine convaincante</option>
-    </select>
+   <div><label for="voice">5. Voix off souhaitée</label>
+    <select id="voice"><option>Français professionnel</option><option>Français africain chaleureux</option><option>Voix féminine dynamique</option><option>Voix masculine convaincante</option><option>Voix douce et rassurante</option><option>Anglais professionnel</option></select>
+   </div>
+   <div><label for="audience">6. Public cible (facultatif)</label>
+    <input id="audience" type="text" placeholder="Ex. jeunes, familles, entrepreneurs">
+   </div>
+   <div><label for="cta">7. Appel à l'action (facultatif)</label>
+    <input id="cta" type="text" placeholder="Ex. Commandez maintenant">
    </div>
   </div>
 
-  <label for="image">6. Image de référence (facultatif)</label>
-  <div class="upload">
-   <input type="file" id="image" accept="image/*">
-   <img id="photo" alt="Image de référence">
-  </div>
-
-  <button class="primary" onclick="generate()">🚀 Générer mon scénario</button>
+  <label for="image">8. Image de référence (facultatif)</label>
+  <div class="upload"><input type="file" id="image" accept="image/*"><img id="photo" alt="Aperçu de l'image de référence"></div>
+  <p class="muted">L'image est affichée comme référence sur cet appareil. Elle n'est pas envoyée à un service IA.</p>
+  <button class="primary" id="generateBtn" type="button">🚀 Générer mon storyboard V3</button>
  </section>
 
  <section class="panel" id="result">
-  <h2>🎥 Ton scénario professionnel</h2>
+  <h2>🎥 Ton storyboard professionnel</h2>
   <p class="muted" id="summary"></p>
+  <div class="notice">Ce storyboard est généré localement à partir de modèles intelligents. Il prépare tes scènes et tes prompts, mais ne crée pas encore de fichiers vidéo ni de voix audio.</div>
   <div id="scenes"></div>
   <div class="actions">
-   <button class="secondary" onclick="download('txt')">Télécharger TXT</button>
-   <button class="secondary" onclick="download('html')">Télécharger HTML</button>
+   <button class="secondary" id="downloadTxt">Télécharger TXT</button>
+   <button class="secondary" id="downloadHtml">Télécharger HTML</button>
   </div>
-  <button class="primary" onclick="copyStory()">📋 Copier tout le scénario</button>
+  <div class="actions">
+   <button class="secondary" id="copyBtn">📋 Copier le scénario</button>
+   <button class="secondary" id="saveBtn">💾 Enregistrer le projet</button>
+  </div>
  </section>
 
  <section class="panel">
-  <h2>🧰 Espace de création</h2>
-  <p class="muted">Fonctions prévues pour les prochaines versions :</p>
-  <p>🎞️ Génération vidéo IA</p>
-  <p>🎙️ Création de voix off</p>
-  <p>🖼️ Génération d'images</p>
+  <h2>📁 Mes projets enregistrés</h2>
+  <p class="muted">Tes projets sont conservés dans le stockage local de ce navigateur sur cet appareil.</p>
+  <button class="secondary" id="showSaved" type="button">Afficher mes projets</button>
+  <div id="savedPanel"><div id="savedList"></div></div>
+ </section>
+
+ <section class="panel">
+  <h2>🧰 Prochaines fonctionnalités</h2>
+  <p>🖼️ Génération d'images IA connectée</p>
+  <p>🎙️ Création et téléchargement de voix off</p>
   <p>🎵 Musique et effets sonores</p>
-  <p>✂️ Montage et sous-titres</p>
-  <p>📥 Exportation MP4</p>
+  <p>💬 Sous-titres automatiques</p>
+  <p>🧑‍💻 Avatars parlants</p>
+  <p>🎞️ Génération vidéo IA et export MP4</p>
+  <p class="muted">Ces fonctions nécessiteront des services externes ou un serveur sécurisé. Elles ne sont pas encore activées dans cette version.</p>
  </section>
 </main>
-<footer>PADARO AI STUDIO · Version 2.0 · 2026</footer>
+<footer>PADARO AI STUDIO © 2026 · Version 3.0</footer>
 
 <script>
-let finalStory="";
+"use strict";
+let finalStory = "";
+let currentProject = null;
+const $ = id => document.getElementById(id);
 
+const stages = [
+ {title:"ACCROCHE ET INTRODUCTION",goal:"Créer une ouverture forte qui capte immédiatement l'attention.",visual:"Ouvrir sur un plan cinématique du sujet principal. Installer le lieu, l'ambiance et l'identité visuelle. Montrer immédiatement un élément intrigant ou attractif.",camera:"Plan d'ensemble puis travelling avant lent vers le sujet.",voice:"Voici une nouvelle découverte qui mérite toute votre attention."},
+ {title:"PRÉSENTATION DU SUJET",goal:"Faire comprendre clairement le sujet et son intérêt.",visual:"Présenter le sujet principal de manière claire. Si un produit est concerné, montrer son apparence, son emballage, sa texture et ses détails sans les déformer.",camera:"Plan moyen suivi de gros plans détaillés, avec profondeur de champ.",voice:"Découvrez notre solution, pensée pour répondre à vos attentes."},
+ {title:"DÉMONSTRATION ET AVANTAGES",goal:"Montrer concrètement ce que le sujet apporte.",visual:"Montrer le produit ou le sujet en situation réelle. Illustrer les avantages mentionnés dans la description, sans inventer de caractéristiques non fournies.",camera:"Enchaînement de plans rapprochés, travelling latéral fluide et léger ralenti sur le détail important.",voice:"Chaque détail a été pensé pour vous offrir une expérience agréable."},
+ {title:"ÉMOTION ET CONFIANCE",goal:"Créer un lien humain et renforcer l'intérêt.",visual:"Faire intervenir une personne ou montrer une situation d'utilisation cohérente avec la description. Expression naturelle, gestes crédibles et décor professionnel.",camera:"Plan rapproché sur le visage ou le geste, puis plan de réaction chaleureux.",voice:"Parce que votre satisfaction et votre confiance sont essentielles."},
+ {title:"MISE EN VALEUR FINALE",goal:"Rappeler le message principal et laisser une image mémorable.",visual:"Revenir au sujet principal dans une composition soignée. Éclairage maîtrisé, arrière-plan propre et espace libre pour un court texte à l'écran.",camera:"Travelling avant doux, mouvement stabilisé et composition centrée.",voice:"Faites le choix qui correspond à vos envies et à vos besoins."},
+ {title:"CONCLUSION ET APPEL À L'ACTION",goal:"Terminer avec une consigne simple et visible.",visual:"Afficher le sujet principal dans un plan final élégant. Prévoir une zone lisible pour le nom, le contact ou l'appel à l'action fourni.",camera:"Zoom avant très léger puis arrêt sur image final pendant quelques secondes.",voice:"Passez à l'action dès maintenant !"}
+];
+
+function safeText(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function getData(){
+ return {
+  prompt:$("prompt").value.trim(),
+  duration:Number($("duration").value),
+  format:$("format").value,
+  style:$("style").value,
+  voice:$("voice").value,
+  audience:$("audience").value.trim(),
+  cta:$("cta").value.trim()
+ };
+}
+function makeVoice(stage,index,total,subject,cta){
+ const base = [
+  `Vous cherchez à découvrir ${subject} ?`,
+  `Voici ${subject}, présenté avec soin et attention.`,
+  `Découvrez les points essentiels et ce qui rend cette présentation intéressante.`,
+  `Une expérience pensée pour vous, dans une ambiance authentique.`,
+  `Retenez l'essentiel et laissez-vous convaincre par cette présentation.`,
+  cta ? `${cta} !` : `Contactez-nous ou découvrez-en davantage dès maintenant !`
+ ];
+ let line = base[index] || stage.voice;
+ if(index===1 && /jus|boisson|aliment|plat|restaurant|nourriture/i.test(subject)) line=`Découvrez ${subject}, mis en valeur dans une présentation appétissante.`;
+ if(index===2 && /formation|cours|apprendre|apprentissage/i.test(subject)) line=`Avancez étape par étape et découvrez les éléments essentiels de ${subject}.`;
+ return line;
+}
+function buildScenePrompt(data,stage,number,start,end,voiceLine){
+ const audience = data.audience ? `Public cible : ${data.audience}. ` : "";
+ return `Créer une séquence vidéo de ${end-start} secondes pour le projet suivant : ${data.prompt}. ${stage.visual} ${stage.camera} Style : ${data.style}. Format : ${data.format}. ${audience}Maintenir une continuité cohérente des couleurs, du décor, des personnages et des accessoires avec les autres scènes. Rendu professionnel, mouvements naturels, détails nets, éclairage soigné. Ne pas ajouter de texte illisible ni inventer de caractéristiques. Narration prévue : "${voiceLine}"`;
+}
 function generate(){
- const prompt=document.getElementById("prompt").value.trim();
- if(!prompt){
-  alert("Décris d'abord ton projet vidéo.");
-  return;
- }
-
- const duration=Number(document.getElementById("duration").value);
- const format=document.getElementById("format").value;
- const style=document.getElementById("style").value;
- const voice=document.getElementById("voice").value;
- const count=Math.ceil(duration/10);
- const isProduct=/jus|produit|vente|publicité|commerce|restaurant|nourriture|boisson|marque|boutique/i.test(prompt);
-
- const stages=[
-  {
-   title:"ACCROCHE ET INTRODUCTION",
-   visual:"Plan d'ouverture cinématique. Présenter le sujet avec une composition visuelle forte et attirante.",
-   camera:"Travelling avant lent avec profondeur de champ.",
-   voice:"Découvrez une nouvelle expérience qui va vous séduire !"
-  },
-  {
-   title:"PRÉSENTATION DU SUJET",
-   visual:isProduct?
-   "Présenter le produit clairement. Montrer sa texture, ses détails, sa qualité et ses caractéristiques.":
-   "Présenter le sujet principal dans son environnement avec des images immersives.",
-   camera:"Plan moyen suivi d'un gros plan détaillé.",
-   voice:"Voici ce que nous vous proposons : une expérience unique."
-  },
-  {
-   title:"DÉMONSTRATION ET ARGUMENTS",
-   visual:isProduct?
-   "Montrer le produit en situation réelle. Mettre en évidence ses avantages et son utilisation.":
-   "Montrer les éléments essentiels du sujet et expliquer leur intérêt.",
-   camera:"Plans rapprochés et mouvements de caméra fluides.",
-   voice:"La qualité, le savoir-faire et l'attention aux détails font toute la différence."
-  },
-  {
-   title:"ÉMOTION ET CONFIANCE",
-   visual:"Créer une scène chaleureuse avec une personne souriante, une ambiance positive et un éclairage professionnel.",
-   camera:"Plan rapproché avec mouvement latéral doux.",
-   voice:"Faites le choix de la qualité et profitez pleinement de cette expérience."
-  },
-  {
-   title:"APPEL À L'ACTION",
-   visual:"Terminer avec une belle image du sujet, un cadrage propre et un espace pour afficher les coordonnées ou le message commercial.",
-   camera:"Zoom avant léger puis arrêt sur image final.",
-   voice:"N'attendez plus ! Contactez-nous dès maintenant."
-  }
- ];
-
- const titles=[
-  "Introduction","Présentation","Démonstration",
-  "Confiance et émotion","Conclusion"
- ];
-
- const scenes=document.getElementById("scenes");
+ const data=getData();
+ if(!data.prompt){alert("Décris d'abord ton projet vidéo.");$("prompt").focus();return;}
+ const count=Math.ceil(data.duration/10);
+ const scenes=$("scenes");
  scenes.innerHTML="";
- finalStory="PADARO AI STUDIO - SCÉNARIO VIDÉO\n\n";
- finalStory+="IDÉE : "+prompt+"\nDURÉE : "+duration+" secondes\nFORMAT : "+format+"\nSTYLE : "+style+"\nVOIX : "+voice+"\n\n";
-
+ finalStory=`PADARO AI STUDIO V3 — STORYBOARD\n\nIDÉE : ${data.prompt}\nDURÉE : ${data.duration} secondes\nFORMAT : ${data.format}\nSTYLE : ${data.style}\nVOIX : ${data.voice}\nPUBLIC CIBLE : ${data.audience || "Non précisé"}\nAPPEL À L'ACTION : ${data.cta || "À définir"}\nNOMBRE DE SCÈNES : ${count}\n\n`;
  for(let i=0;i<count;i++){
-  const start=i*10;
-  const end=Math.min(start+10,duration);
-  const stage=Math.min(Math.floor(i*stages.length/count),stages.length-1);
-  const data=stages[stage];
-  const scene=document.createElement("div");
-  scene.className="scene";
-
-  const visual="Direction visuelle : "+data.visual;
-  const camera="Caméra : "+data.camera;
-  const narration="Voix off : "+data.voice;
-  const instruction="Prompt vidéo : "+prompt+". "+style+". "+data.visual+" "+data.camera+" Format "+format+". Respecter la continuité visuelle.";
-
-  scene.innerHTML=
-   '<span class="tag">SCÈNE '+(i+1)+' · '+start+' à '+end+' secondes</span>'+
-   '<h3>'+titles[stage]+'</h3>'+
-   '<p><strong>Visuel :</strong> '+data.visual+'</p>'+
-   '<p><strong>Mouvement caméra :</strong> '+data.camera+'</p>'+
-   '<p><strong>Voix off :</strong> '+data.voice+'</p>'+
-   '<p><strong>Prompt pour le générateur vidéo :</strong> '+instruction+'</p>';
-
-  scenes.appendChild(scene);
-
-  finalStory+="SCÈNE "+(i+1)+" ("+start+"-"+end+" secondes)\n";
-  finalStory+=titles[stage]+"\n"+visual+"\n"+camera+"\n"+narration+"\nPrompt vidéo : "+instruction+"\n\n";
+  const start=i*10, end=Math.min(start+10,data.duration);
+  const stageIndex=Math.min(Math.floor(i*stages.length/count),stages.length-1);
+  const stage=stages[stageIndex];
+  const voiceLine=makeVoice(stage,stageIndex,count,data.prompt,data.cta);
+  const visual=`${stage.visual} Sujet du projet : ${data.prompt}.`;
+  const promptVideo=buildScenePrompt(data,stage,i+1,start,end,voiceLine);
+  const card=document.createElement("article");
+  card.className="scene";
+  card.innerHTML=`<span class="tag">SCÈNE ${i+1} · ${start} À ${end} SECONDES</span>
+   <h3>${safeText(stage.title)}</h3>
+   <p><strong>Objectif :</strong> ${safeText(stage.goal)}</p>
+   <p><strong>Description visuelle :</strong> ${safeText(visual)}</p>
+   <p><strong>Mouvement caméra :</strong> ${safeText(stage.camera)}</p>
+   <p><strong>Voix off (${safeText(data.voice)}) :</strong> ${safeText(voiceLine)}</p>
+   <p><strong>Texte à l'écran :</strong> ${safeText(i===count-1 ? (data.cta || "Découvrez maintenant") : "")}</p>
+   <p><strong>Prompt à copier dans un générateur vidéo :</strong><br>${safeText(promptVideo)}</p>
+   <button class="secondary copyScene" type="button">Copier le prompt de cette scène</button>`;
+  card.querySelector(".copyScene").addEventListener("click",()=>copyText(promptVideo));
+  scenes.appendChild(card);
+  finalStory+=`SCÈNE ${i+1} — ${start} À ${end} SECONDES\n${stage.title}\nObjectif : ${stage.goal}\nDescription visuelle : ${visual}\nMouvement caméra : ${stage.camera}\nVoix off (${data.voice}) : ${voiceLine}\nTexte à l'écran : ${i===count-1 ? (data.cta || "Découvrez maintenant") : ""}\nPROMPT VIDÉO : ${promptVideo}\n\n`;
  }
-
- document.getElementById("summary").textContent=
- duration+" secondes · "+count+" scènes · "+format+" · "+style+" · "+voice;
-
- document.getElementById("result").style.display="block";
- document.getElementById("result").scrollIntoView({behavior:"smooth"});
+ $("summary").textContent=`${data.duration} secondes · ${count} scènes · ${data.format} · ${data.style} · ${data.voice}`;
+ currentProject={id:Date.now(),title:data.prompt.slice(0,65),created:new Date().toLocaleString("fr-FR"),data,story:finalStory};
+ $("result").style.display="block";
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
-function copyStory(){
- if(!finalStory)return;
- if(navigator.clipboard && navigator.clipboard.writeText){
-  navigator.clipboard.writeText(finalStory)
-   .then(()=>alert("Scénario copié !"))
-   .catch(()=>alert("Utilise le bouton de téléchargement."));
- }else{
-  alert("Utilise le bouton de téléchargement.");
- }
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);alert("Copié dans le presse-papiers !");}
+ catch(e){fallbackCopy(text);}
 }
-
-function download(type){
- if(!finalStory)return;
- let blob,filename;
+function fallbackCopy(text){
+ const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();
+ try{document.execCommand("copy");alert("Texte copié !");}catch(e){alert("La copie automatique n'a pas fonctionné. Utilise le téléchargement.");}
+ area.remove();
+}
+function downloadFile(type){
+ if(!finalStory){alert("Génère d'abord un storyboard.");return;}
+ let content,mime,name;
  if(type==="html"){
-  blob=new Blob(["<html><meta charset='UTF-8'><body><pre>"+finalStory.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre></body></html>"],{type:"text/html"});
-  filename="padaro-scenario.html";
- }else{
-  blob=new Blob([finalStory],{type:"text/plain;charset=utf-8"});
-  filename="padaro-scenario.txt";
- }
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download=filename;
- a.click();
- URL.revokeObjectURL(url);
+  content=`<!doctype html><html lang="fr"><meta charset="utf-8"><title>Storyboard PADARO</title><body style="font-family:Arial;white-space:pre-wrap;padding:24px;line-height:1.6">${safeText(finalStory)}</body></html>`;
+  mime="text/html;charset=utf-8";name="padaro-storyboard.html";
+ }else{content=finalStory;mime="text/plain;charset=utf-8";name="padaro-storyboard.txt";}
+ const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
-document.getElementById("image").addEventListener("change",function(e){
- const file=e.target.files[0];
- if(file){
-  const photo=document.getElementById("photo");
-  photo.src=URL.createObjectURL(file);
-  photo.style.display="block";
- }
+function getProjects(){try{return JSON.parse(localStorage.getItem("padaroProjectsV3")||"[]");}catch(e){return [];}}
+function saveProject(){
+ if(!currentProject || !finalStory){alert("Génère d'abord un storyboard.");return;}
+ const projects=getProjects();
+ projects.unshift(currentProject);
+ try{localStorage.setItem("padaroProjectsV3",JSON.stringify(projects.slice(0,30)));alert("Projet enregistré sur cet appareil.");renderProjects();}
+ catch(e){alert("Le stockage de cet appareil est plein. Télécharge ton scénario pour le conserver.");}
+}
+function renderProjects(){
+ const list=$("savedList"),projects=getProjects();list.innerHTML="";
+ if(!projects.length){list.textContent="Aucun projet enregistré pour le moment.";return;}
+ projects.forEach((p,index)=>{
+  const item=document.createElement("div");item.className="savedItem";
+  const title=document.createElement("strong");title.textContent=p.title||"Projet sans titre";
+  const meta=document.createElement("small");meta.textContent=(p.created||"Date inconnue")+" · "+(p.data?.duration||"")+" secondes";
+  const actions=document.createElement("div");actions.className="savedActions";
+  const open=document.createElement("button");open.className="secondary";open.textContent="Ouvrir";
+  open.onclick=()=>{finalStory=p.story;currentProject=p;$("prompt").value=p.data.prompt;$("duration").value=String(p.data.duration);$("format").value=p.data.format;$("style").value=p.data.style;$("voice").value=p.data.voice;$("audience").value=p.data.audience||"";$("cta").value=p.data.cta||"";$("summary").textContent="Projet chargé · "+p.data.duration+" secondes";$("scenes").innerHTML="";const pre=document.createElement("pre");pre.style.whiteSpace="pre-wrap";pre.style.lineHeight="1.6";pre.textContent=p.story;$("scenes").appendChild(pre);$("result").style.display="block";$("result").scrollIntoView({behavior:"smooth"});};
+  const del=document.createElement("button");del.className="danger";del.textContent="Supprimer";del.onclick=()=>{if(confirm("Supprimer ce projet enregistré ?")){const arr=getProjects();arr.splice(index,1);localStorage.setItem("padaroProjectsV3",JSON.stringify(arr));renderProjects();}};
+  actions.append(open,del);item.append(title,meta,actions);list.appendChild(item);
+ });
+}
+$("generateBtn").addEventListener("click",generate);
+$("downloadTxt").addEventListener("click",()=>downloadFile("txt"));
+$("downloadHtml").addEventListener("click",()=>downloadFile("html"));
+$("copyBtn").addEventListener("click",()=>copyText(finalStory));
+$("saveBtn").addEventListener("click",saveProject);
+$("showSaved").addEventListener("click",()=>{$("savedPanel").style.display=$("savedPanel").style.display==="block"?"none":"block";renderProjects();});
+$("image").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){alert("Choisis un fichier image.");return;}
+ const photo=$("photo");if(photo.dataset.url)URL.revokeObjectURL(photo.dataset.url);
+ const url=URL.createObjectURL(file);photo.src=url;photo.dataset.url=url;photo.style.display="block";
 });
 </script>
 </body>
